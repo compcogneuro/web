@@ -65,3 +65,8 @@ Relevant literature: [[@GillespieAstudilloMayaDenovellisEtAl21]] [[@SchmidtGagli
 
 [[@Warren19]], [[@PeerBrunecNewcombeEtAl21]], [[@RajuGuntupalliZhouEtAl24]]; [[@Parra-BarreroVijayabaskaranSeabrookEtAl23]]
 
+[[@GuLewallenKinkhabwalaEtAl18]] -- structure of microcolumns, macrocolumns, geometry of grid cells.
+
+Key synthesis: grid cells impose a cyclical structure, embedded in a 2D topological space. This provides a _finite sized_ metric space for representing the _proximal_ area around an animal. As the animal moves, it moves, but then it wraps around. This wraparound is consistent with the [[@Warren19]] graph structure!
+
+

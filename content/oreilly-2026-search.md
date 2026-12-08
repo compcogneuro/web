@@ -1,31 +1,55 @@
 +++
 Name = "OReilly (2026) Search"
-Title = "Everything is Search, and Gradient Descent (in Spiking Networks) is the only Efficient Search Mechanism"
-Heading = "Everything is Search"
+Title = "Everything is Search: Spikes enable Probabilistic, Gradient-based Search via Perforated Attractor Dynamics"
+Heading = "Search in Spiking, Perforated Attractor Networks"
 Authors = "Randall C. O'Reilly"
 Affiliations = "Astera Institute; Department of Psychology<br>Center for Neuroscience, University of California Davis<br>correspondence: oreilly@ucdavis.edu"
 Abstract = "."
-Date = "2026-06-07"
+Date = "2026-12-01"
 Version = "1"
 Categories = ["Papers"]
 bibfile = "ccnlab.json"
 +++
 
-Most cognitively relevant computation can be seen as variants of a _search_ process, providing a unified basis for understanding the essential properties of the underlying processes across different domains and timescales of such search processes. Stochastic gradient descent in suitably smooth systems is the only known solution to a search process that scales in polynomial time, in the face of exponentially large search spaces. The computational cost properties of this search process can be understood within _computational complexity_ theory ([[@AroraBarak09]]), where the class of _NP hard_ and _NP complete_ problems have been rigorously analyzed.
+Many cognitive computations can be framed as variants of _search_, providing a unified basis for understanding their essential properties and constraints across domains and timescales. Stochastic gradient descent in graded systems is the only known general approach that scales to exponentially large search spaces, as demonstrated by the error backpropagation algorithm ([[@RumelhartHintonWilliams86]]; [[@LeCunBengioHinton15]]) powering modern large-scale AI ([[@NaveedKhanQiuEtAl25]]). 
 
-The prototypical successful example of stochastic gradient-based search in exponentially-large spaces is a neural network learning via error backpropagation to search the space of all possible representations of a given problem ([[@RumelhartHintonWilliams86]]; [[@LeCunBengioHinton15]]), which underlies current large-language models and other very large AI models ([[@NaveedKhanQiuEtAl25]]). The network architecture in these models is optimized in ways that make the gradient descent landscape sufficiently smooth to enable this procedure to succeed. The nature of these smoothness constraints is critical, in relation to other nearby cases that have proven less successful for gradient-descent-based search. Specifically, architectures that minimize interdependencies and have more linear response dynamics appear to be more successful.
+However, these systems generally do not use gradient descent in activation space, which can rapidly search the exponential space of possible representations for interpretations of the current situation that best satisfy constraints from prior learning, context, and goals (i.e., _constraint satisfaction_).
 
-Aside from learning representations, another important search domain involves the search for effective interpretations of the current state context (i.e., _in context learning_). This search process can be understood within the general framework of _constraint-satisfaction search_: finding the representations that optimize the various constraints from the current context, based on representations that have been shaped over the course of learning. This can also be described as the _inference_ problem, e.g., in standard Bayesian frameworks (e.g., [[@KerstenMamassianYuille04]]).
+Here, we show that spiking, bidirectionally connected networks exhibit _perforated attractor dynamics_ that support probabilistic, graded, gradient-based search in activation space. The perforations arise from the gaps between spikes and from substantial synaptic transmission failure, which allow other "opinions" to be expressed in the collective neural conversation during iterative settling.
 
-A prototypical example of this kind of constraint-satisfaction search is the _travelling salesman problem_ (TSP), which involves finding the minimal distance route between a set of $n$ randomly-distributed cities ([[@Arora98]]; [[@HopfieldTank85]]). In the neural network framework, such problems have been explored using bidirectionally-connected networks that perform stochastic gradient descent in activation space (e.g., [[@HopfieldTank85]]; [[@AckleyHintonSejnowski85]]).
+On a test with novel combinations of "votes" for different output responses, spiking networks chose each response with a probability graded by its vote strength, whereas rate-code networks showed discrete winner-take-all behavior. Thus, spiking attractor networks may provide a uniquely powerful form of probabilistic search that functionally resembles Bayesian probabilistic models (e.g., [[@KerstenMamassianYuille04]]), while avoiding their generally intractable computational complexity. Furthermore, large-scale models of goal search in complex virtual environments demonstrate the practical advantages of this probabilistic constraint satisfaction.
 
-Thus, stochastic gradient descent appears to provide a consistent overarching solution to these two intertwined forms of search, where learning provides a longer-time-scale shaping of the representations upon which the online inferential constraint-satisfaction search process operates. The empirical fact that only neural networks have proven successful for large-scale gradient-based search in learning can be leveraged to restrict the focus on such architectures for the online inferential search process.
+The computational cost properties of the search process can be understood within _computational complexity_ theory ([[@AroraBarak09]]), where the class of _NP hard_ and _NP complete_ problems have been rigorously analyzed. Critically, gradient descent does not represent the long-sought P=NP proof, because stochastic gradient descent has no guarantees for finding globally optimal solutions, which is the criterion for the NP computational complexity framework.
 
-In this context, it is notable that most neural network architectures in wide use today are strictly _feedforward_, and therefore do not support a gradient-descent inferential process. Instead, current LLM models for example use very deep architectures to effectively unroll the bidirectional interactions that would otherwise occur in a bidirectionally-connected network ([[@McClellandHillRudolphEtAl20]]), and further employ _chain of thought_ outer-loop search processes for additional iterations, that help to converge on better representations of the current situation.
+Nevertheless, empirically, the "unreasonable efficacy" of stochastic gradient descent represents a practically significant search mechanism, demonstrably so for error backpropagation learning. And as demonstrated here, for spiking perforated attractor networks performing rapid online constraint satisfaction search, to find reasonable interpretations of the current situation, e.g., for selecting appropriate goals.
 
-By contrast, the mammalian neocortex is extensively bidirectionally-connected, and therefore should in principle be capable of extensive online bidirectional constraint-satisfaction processing, similar to the original neural network models. In this context, we show that certain properties of biological, discrete-spiking neurons (as contrasted with continuous-valued rate-code neurons like those in most neural network models) are important for facilitating this form of stochastic gradient search. In particular, the following properties are identified:
+## Stochastic gradient descent for constraint satisfaction
 
-* Compared to rate-coded networks, spiking dynamics allow graded, probabilistic information to be represented throughout the network (not just in restricted layers, such as the variational auto-encoder), and overall are much better at avoiding getting stuck in bad local minima during the gradient-descent process.
+A prototypical example of constraint-satisfaction search is the _traveling salesperson problem_ (TSP), which involves finding the minimal distance route between a set of $n$ randomly-distributed cities ([[@Arora98]]; [[@HopfieldTank85]]). In the neural network framework, such problems have been explored using bidirectionally-connected networks that perform stochastic gradient descent in activation space ([[@HopfieldTank85]]).
+
+This neural constraint satisfaction process operates through a gradient descent process on a global energy function, which [[@^Hopfield82]] and [[@^AckleyHintonSejnowski85]] defined by analogy with physical systems like magnetic _spin glasses_ that exhibit emergent alignment of magnetic directions. This process depends on bidirectional interactions among the magnetic elements, which thus find a mutual, collective magnetic field configuration that best satisfies the constraints imposed by each individual magnetic element.
+
+In the neural network version of this mutual constraint satisfaction process, the bidirectional synaptic connections among neurons act like the bidirectional magnetic field interactions in a spin glass, with the synaptic weight strengths modulating the strength of mutual constraints shared among pools of neurons.
+
+In the physical system, these bidirectional interactions are naturally symmetric, and the mathematical energy minimization process likewise formally depends on symmetric weight strengths among neurons. However, empirically, this symmetry constraint is relatively weak, and synaptic learning mechanisms also tend to induce roughly symmetric weight patterns ([[@GallandHinton91]]).
+
+Thus, stochastic gradient descent appears to provide a consistent overarching solution to these two intertwined forms of search, where learning provides a longer-time-scale shaping of the synaptic weight patterns upon which the online inferential constraint-satisfaction search process operates.
+
+In this context, the aforementioned point that most neural network architectures in wide use today are strictly _feedforward_ means that they do not directly support a gradient-descent constraint satisfaction process. Instead, current LLM models for example use very deep architectures to effectively unroll the bidirectional interactions that would otherwise occur in a bidirectionally-connected network ([[@McClellandHillRudolphEtAl20]]), and further employ _chain of thought_ outer-loop search processes for additional iterations, that help to converge on better representations of the current situation.
+
+By contrast, the mammalian neocortex is extensively bidirectionally-connected, and therefore should in principle be capable of extensive online bidirectional constraint-satisfaction processing, similar to the original neural network models. This bidirectional connectivity and mutual constraint satisfaction processing should in principle make much more efficient use of a given depth of neural network connectivity, allowing constraints to reverberate throughout the network in all directions.
+
+For example, lower-level sensory areas can perform the filling-in and disambiguation of bottom-up sensory signals, in a way that is sensitive to higher-level motor action plans. It is possible that this kind of top-down and bottom-up bidirectional constraint satisfaction processing will produce more coherent and grounded patterns of reasoning, avoiding the widely-recognized tendency of current LLM models to confabulate.
+
+In addition to these advantages of the pervasive bidirectional connectivity in the mammalian neocortex, we also hypothesized that the discrete, temporally-spaced nature of neural spiking confers specific advantages in enabling multiple conflicting signals to propagate throughout the network. During the gaps between spikes, multiple different patterns can emerge, representing alternative interpretations. By contrast, neurons with continuous-valued, rate-code outputs are constantly broadcasting their signal to all other neurons, limiting the ability to represent these alternative patterns.
+
+This discrete spiking behavior is characterized as a _perforated attractor_ network, emphasizing the openings for alternative signals provided by the gaps between spikes. Simulations presented here demonstrate the unique ability of perforated attractor networks to represent probabilistic signals, specifically representing lower-probability alternatives. These models respond to novel combinations of cues that each vote for different outputs, and the perforated attractor network naturally generates outputs probabilistically in proportion to the proportion of input cues.
+
+By contrast, comparison rate-code networks naturally respond in a winner-take-all manner, consistently responding according to the strongest input cues. It is possible to inject noise and / or carry-over activity from previous trials to drive more probabilistic responding, but these manipulations significantly degrade the response accuracy. The perforated attractor network instead accomplishes probabilistic sampling while maintaining strong attractor behavior, with each trial settling into a coherent representation of a valid output pattern.
+
+Another point of comparison is variational models, which typically have one layer that explicitly generates stochastic activity according to mean and variance parameters represented by the graded, continuous activity of dedicated neurons. By contrast, the spiking, bidirectionally-connected network generates probabilistic behavior as an emergent property of its perforated attractor dynamics. This means that it supports stochastic gradient-descent search of exponentially-large spaces, while also generating probabilistic sampling of the search space.
+
+<!--- todo: here -->
 
 * Pervasive bidirectional connectivity allows detailed constraints in deep, modality-specific processing areas to effectively constrain more abstract interpretations generated in higher-level integrative areas, which contrasts with the loop-unrolling behavior of deep feedforward networks, which only support unidirectional flow through more abstract, higher-level areas. This may contribute to the tendency of LLM models to confabulate, for example.
 
@@ -37,7 +61,7 @@ Furthermore, the interplay of bidirectional (recurrent) processing and low-dimen
 
 ## Search is universal
 
-Every cognitively relevant type of computation can be cast as form of search:
+Many cognitively-relevant computations can be cast as form of search:
 
 * _Problem solving_ can be defined as search through _problem space_, as in many classical symbolic artificial intelligence (AI) systems ([[@NewellSimon72]]; [[@Newell90]]).
 
@@ -85,6 +109,12 @@ In summary, the main point of this paper is simply to provide the broad conceptu
 In the remaining sections, current research on gradient descent in learning and constraint satisfaction processing is reviewed, including new experimental results that point to important benefits of biologically-based neural network properties, including discrete spiking, surround inhibition, and the restriction to positive-only weights and activation states.
 
 ## The unreasonable efficacy of gradient descent
+
+The prototypical successful example of stochastic gradient-based search in exponentially-large spaces is a neural network learning via error backpropagation to search the space of all possible representations of a given problem ([[@RumelhartHintonWilliams86]]; [[@LeCunBengioHinton15]]), which underlies current large-language models and other very large AI models ([[@NaveedKhanQiuEtAl25]]). The network architecture in these models is optimized in ways that make the gradient descent landscape sufficiently smooth to enable this procedure to succeed. The nature of these smoothness constraints is critical, in relation to other nearby cases that have proven less successful for gradient-descent-based search. Specifically, architectures that minimize interdependencies and have more linear response dynamics appear to be more successful.
+
+Aside from learning representations, another important search domain involves the search for effective interpretations of the current state context (i.e., _in context learning_). This search process can be understood within the general framework of _constraint-satisfaction search_: finding the representations that optimize the various constraints from the current context, based on representations that have been shaped over the course of learning. This can also be described as the _inference_ problem, e.g., in standard Bayesian frameworks (e.g., [[@KerstenMamassianYuille04]]).
+
+
 
 The gradient descent procedure used in error backpropagation represents a straightforward application of the chain rule, which is part of the basic toolkit of elementary calculus, as many students learn in high school. Therefore, it does not represent any kind of advance at the basic mathematical level, as emphasized by the historical treatment of the field by [[@^Schmidhuber25]], which cites Godfried Liebnitz (1676) as the earliest person to "discover" backpropagation, followed by a long list of other uses of similar procedures in statistical models. However, as [[@^Schmidhuber08]] himself earlier noted, it is the _last_ inventor that, by definition, has taken the credit, and in this case that is clearly [[@^RumelhartHintonWilliams86]], who went on to systematically articulate the computational advantages of this learning mechanism within a comprehensive framework that represented a paradigm shift across multiple fields.
 
