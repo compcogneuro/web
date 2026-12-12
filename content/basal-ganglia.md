@@ -148,7 +148,7 @@ In summary, the GPeAk neurons integrate the direct dSPN pathway inputs relative 
 
 This ability for the direct and indirect pathways to interact through their convergence in the GPe resolves one of the main problems with the classical theory: there is only sparse, weak inhibitory connectivity among SPN neurons in the striatum, which seems unlikely to support a robust inhibitory competition and selection dynamic ([[@TunstallOorschotKeanEtAl02]]). Because the GPe is much more compact in size than the entire striatum (i.e., roughly 46,000 neurons in the GPe in a rat, compared to roughly 2.8 million in the striatum, as shown in [[#figure_pcore-dyn]]; [[@Oorschot96]]), it is therefore much easier for these pathways to interact competitively with each other, relative to neurons having to directly compete in the much larger space of the striatum.
 
-{id="figure_ketzef-etal" style="height:35em"}
+{id="figure_ketzef-etal" style="width:8in"}
 ![Results of optogenetic selective activation of iSPN (a) or STN (b) neurons. Activating ISPNs inhibited GPePr ("Proto") neurons, while disinhibiting GPeAk ("Arky") neurons. Activating the STN much more strongly activated GPePr vs GPeAk neurons, consistent with a stronger projection to GPePr.](media/fig_ketzef_etal_21_ispn_stn_stim.png)
 
 These dynamics are consistent with various recorded patterns of neural activity, for example in a recent optogenetic stimulation experiment ([[@KetzefSilberberg21]]) that selectively activated iSPN neurons or STN neurons ([[#figure_ketzef-etal]]). A number of other studies report consistent data on the effects of GPeAk activation and inhibition of motor action ([[@MalletSchmidtLeventhalEtAl16]]; [[@GlajchKelverHegemanEtAl16]]; [[@PamukcuCuiXeniasEtAl20]]; [[@GuSchmidtBerke20]]; [[@TachibanaKitaChikenEtAl08]]; [[@DodsonLarvinDuffellEtAl15]]).
@@ -204,7 +204,7 @@ The [[arm maze simulation]] shows how the [[Rubicon]] model exhibits this same p
 
 ### Motor activity in DL
 
-{id="figure_ds-actions" style="height:30em"}
+{id="figure_ds-actions" style="width:8in"}
 ![Averaged traces of neural activity (yellow colors) and inactivity (blue) of dSPNs and iSPNs in the DLS of freely behaving mice, associated with different actions as labeled. Each line represents the behaviorally synchronized average for an individual neuron. There is bidirectional modulation of neural activity in both pathways specific to each action, straddling the onset of these actions. Any given neuron has a relatively brief phasic window of activity, which reliably occurs at about the same relative point in time across instances of the behavior. From Markowitz et al., 2018.](media/fig_bg_dorsal_activity_markowitz_etal_18.png)
 
 [[#figure_ds-actions]] shows neural activity in the dorsolateral striatum (DLS) of freely behaving mice associated with different actions that they naturally exhibited ([[@MarkowitzGillisBeronEtAl18]]). The most evident properties of these responses are:
@@ -219,7 +219,7 @@ The [[arm maze simulation]] shows how the [[Rubicon]] model exhibits this same p
 
 * The participation of an individual SPN across different action types is consistent with a sparse [[distributed representations]], with representational overlap matching action similarity.
 
-{id="figure_ds-snr" style="height:30em"}
+{id="figure_ds-snr" style="width:8in"}
 ![Recordings from neurons in the SNr BG output nuclei, which is strongly correlated with the X,Y head position of a mouse. Note the graded encoding of these continuous head position variables in terms of neural firing rate. Other neurons were correlated with other continuous motor variables (e.g., velocity), and anti-correlated as well as positively correlated cases (as shown) were present. From Barter et al., 2015.](media/fig_bg_dorsal_snr_barter_etal_15.png)
 
 [[#figure_ds-snr]] provides a complementary picture of the activity of neurons in the BG output pathway of the SNr, in the dorsolateral motor area, from [[@^BarterLiSukharnikovaEtAl15]]. It clearly demonstrates that some of these neurons provide a graded firing rate signal that closely tracks continuous motor outcome variables such as head position, consistent with the idea that these neurons provide relatively direct mappings onto muscle groups that control different parts of the body.

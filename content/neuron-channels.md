@@ -129,7 +129,7 @@ br := egui.NewGUIBody(b, pl, root, "NMDA", "NMDA Channel", "NMDA Channel equatio
 pl.Config(root, br.Tabs)
 br.FinalizeGUI(false)
 br.Splits.Styler(func(s *styles.Style) {
-	s.Min.Y.Em(25)
+	s.Min.Y.Em(28)
 })
 pl.GVRun()
 ```
@@ -165,7 +165,7 @@ br := egui.NewGUIBody(b, pl, root, "GABA-B", "GABA-B Channel", "GABA-B Channel e
 pl.Config(root, br.Tabs)
 br.FinalizeGUI(false)
 br.Splits.Styler(func(s *styles.Style) {
-	s.Min.Y.Em(25)
+	s.Min.Y.Em(28)
 })
 pl.GVRun()
 ```
@@ -218,7 +218,7 @@ br := egui.NewGUIBody(b, pl, root, "Kir", "Kir channel", "Kir channel equations"
 pl.Config(root, br.Tabs)
 br.FinalizeGUI(false)
 br.Splits.Styler(func(s *styles.Style) {
-	s.Min.Y.Em(25)
+	s.Min.Y.Em(28)
 })
 pl.GVRun()
 ```
@@ -284,7 +284,7 @@ br := egui.NewGUIBody(b, pl, root, "VGCC", "VGCC Channel", "VGCC L-type channel 
 pl.Config(root, br.Tabs)
 br.FinalizeGUI(false)
 br.Splits.Styler(func(s *styles.Style) {
-	s.Min.Y.Em(25)
+	s.Min.Y.Em(28)
 })
 pl.GVRun()
 ```
@@ -341,7 +341,7 @@ br := egui.NewGUIBody(b, pl, root, "AK", "A-type K Channel", "A-type K channel e
 pl.Config(root, br.Tabs)
 br.FinalizeGUI(false)
 br.Splits.Styler(func(s *styles.Style) {
-	s.Min.Y.Em(25)
+	s.Min.Y.Em(28)
 })
 pl.GVRun()
 ```
@@ -381,7 +381,7 @@ br := egui.NewGUIBody(b, pl, root, "mAHP", "mAHP Channel", "mAHP M-type equation
 pl.Config(root, br.Tabs)
 br.FinalizeGUI(false)
 br.Splits.Styler(func(s *styles.Style) {
-	s.Min.Y.Em(25)
+	s.Min.Y.Em(28)
 })
 pl.GVRun()
 ```
@@ -434,7 +434,7 @@ br := egui.NewGUIBody(b, pl, root, "sAHP", "sAHP Channel", "sAHP M-type equation
 pl.Config(root, br.Tabs)
 br.FinalizeGUI(false)
 br.Splits.Styler(func(s *styles.Style) {
-	s.Min.Y.Em(25)
+	s.Min.Y.Em(28)
 })
 pl.GCaRun()
 ```
@@ -466,7 +466,7 @@ br := egui.NewGUIBody(b, pl, root, "SKCa", "SKCa Channel", "SKCa equations")
 pl.Config(root, br.Tabs)
 br.FinalizeGUI(false)
 br.Splits.Styler(func(s *styles.Style) {
-	s.Min.Y.Em(25)
+	s.Min.Y.Em(28)
 })
 pl.GCaRun()
 ```
